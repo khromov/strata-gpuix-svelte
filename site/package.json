@@ -1,0 +1,33 @@
+{
+  "name": "strata-site",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "bun": ">=1.4.0"
+  },
+  "scripts": {
+    "build": "mochi-framework build",
+    "start": "bun src/index.ts",
+    "dev": "NODE_ENV=development bun src/index.ts",
+    "typecheck": "svelte-check --tsconfig ./tsconfig.json && tsc -p tsconfig.json --noEmit",
+    "test": "bun test",
+    "clean": "rm -rf .mochi"
+  },
+  "dependencies": {
+    "mochi-framework": "^0.9.1",
+    "svelte": "^5.57.3"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.4",
+    "svelte-check": "4.7.4",
+    "typescript": "^6.0.3"
+  },
+  "overrides": {
+    "msgpackr-extract": "npm:@mochi-framework/msgpackr-extract-stub@*"
+  },
+  "patchedDependencies": {
+    "svelte-check@4.7.4": "patches/svelte-check@4.7.4.patch"
+  },
+  "description": "Marketing site for Strata \u2014 a second brain in a native GPUI window (notes, links, images, voice memos, hybrid search, RAG chat). Built with Mochi and Svelte 5.",
+  "version": "0.1.0"
+}

@@ -223,6 +223,11 @@ delete `vendor/` and run `bun install`.
 The ML stack is a separate package in `ml/` with its own `bun.lock`; Bun blocks onnxruntime-node's
 postinstall, which only fetches CUDA binaries for Linux, and nothing here needs it.
 
+`site/` is the marketing site: a Mochi app (`bun install --cwd site`, `bun run dev` inside `site/`)
+that mirrors Strata's look and feel. It is excluded from the root `tsconfig.json`, like `launch-video/`;
+check it with `bun run typecheck` from inside. `bun run start` in `site/` serves it, `bun run build` there
+produces the production output in `site/.mochi/`.
+
 `launch-video/` is another separate package (`bun install --cwd launch-video`; ~900 MB once Remotion
 has fetched its headless Chrome and cached a bundle): the Remotion scaffold from
 EveryInc/product-launch-video at 68660ae, which the `product-launch-video` skill in `.claude/skills/`

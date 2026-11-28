@@ -1,0 +1,166 @@
+/* Strata brand — light palette, mirrors the app's LIGHT theme. Fonts live in /public/fonts. */
+
+:root {
+  --bg: #f5efe4;
+  --surface: #fbf7ef;
+  --raised: #ffffff;
+  --sidebar: #f1ebdf;
+  --sunken: #e4d9c3;
+  --border: #d9ccb2;
+  --border-strong: #b0a184;
+  --divider: #dccfb7;
+  --ink: #2a251f;
+  --ink-muted: #554d43;
+  --ink-faint: #72685a;
+  --accent: #587044;
+  --accent-ink: #f8f5ec;
+  --accent-soft: #d3ddc1;
+  --accent-hover: #4b6139;
+  --accent-deep: #3f5a30;
+  --ochre: #a47426;
+  --ochre-ink: #835a1a;
+  --ochre-soft: #f1e3c6;
+  --danger: #9e4336;
+  --danger-soft: #f3dcd6;
+  --danger-border: #d9a196;
+  --info: #4a6482;
+  --info-soft: #dce6ef;
+  --plum: #785776;
+  --plum-soft: #ede0ec;
+  --plum-border: #d9c4d8;
+  --teal: #386c67;
+  --teal-soft: #d9ebe9;
+  --mark: rgba(184, 130, 43, 0.35);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1100px 480px at 50% -140px, rgba(88, 112, 68, 0.14), transparent 62%),
+    var(--bg);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  max-width: 100%;
+  vertical-align: top;
+}
+
+a {
+  color: inherit;
+}
+
+mark {
+  background: var(--mark);
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 20;
+  padding: 10px 16px;
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: 0 0 8px 0;
+  text-decoration: none;
+  font-weight: 600;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+.wrap {
+  width: min(1120px, 100% - 48px);
+  margin-inline: auto;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--accent-deep);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px 20px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.16s, border-color 0.16s, color 0.16s, transform 0.16s;
+}
+.btn:hover {
+  background: var(--raised);
+  border-color: var(--ink-faint);
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 1px 0 rgba(42, 37, 31, 0.18), 0 10px 22px -14px rgba(63, 90, 48, 0.65);
+}
+.btn-primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--accent-ink);
+}
+
+.section {
+  padding: 56px 0;
+}
+
+.section-head {
+  max-width: 640px;
+  margin: 0 0 28px;
+}
+.section-head h2 {
+  margin: 10px 0 12px;
+  font-size: clamp(26px, 3.4vw, 36px);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.section-head p {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 17px;
+}
